@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F2413">
 <link rel="apple-touch-icon" href="icone-192.png">
-<title>CultivaTech — Portail ONG</title>
+<title>CultivaTech - Portail ONG</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -277,7 +277,7 @@ var TAB_META = {
 }
 var ONG_TABS = ['overview','terrain','carte','programmes','formations','alertes','calendrier']
 
-// ════ ICÔNES SVG (remplacement des emojis — rendu professionnel) ═══════════════
+// ════ ICÔNES SVG (remplacement des emojis - rendu professionnel) ═══════════════
 var SVGI = {
   chart:'<path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V7"/><path d="M18 17v-3"/>',
   sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
@@ -430,7 +430,7 @@ function renderCurrentTab() {
   ({overview:renderOverview, terrain:renderTerrain, carte:renderCarte, programmes:renderProgrammes, formations:renderFormations, alertes:renderAlertes, calendrier:renderCalendrier}[currentTab]||renderOverview)()
 }
 
-// ════ PROGRAMMES — génération et gestion des codes d'inscription ═══════════════
+// ════ PROGRAMMES - génération et gestion des codes d'inscription ═══════════════
 var PROJETS = null
 
 async function renderProgrammes() {
@@ -487,7 +487,7 @@ function renderProgList() {
   PROJETS.forEach(function(p){
     h += '<tr>'
     h += '<td><strong>'+esc(p.nom)+'</strong></td>'
-    h += '<td>'+(p.bailleur?esc(p.bailleur):'<span style="color:var(--muted)">—</span>')+'</td>'
+    h += '<td>'+(p.bailleur?esc(p.bailleur):'<span style="color:var(--muted)">-</span>')+'</td>'
     h += '<td><span style="font-family:\'DM Mono\',monospace;font-weight:600;color:var(--vert);background:var(--vert-bg);padding:3px 8px;border-radius:6px">'+esc(p.code_inscription)+'</span> '
     h += '<button class="btn-outline" style="padding:2px 8px;font-size:11px" onclick="copyCode(\''+esc(p.code_inscription)+'\')">Copier</button></td>'
     h += '<td style="text-align:center;font-weight:600">'+(p.beneficiaires||0)+'</td>'
@@ -516,7 +516,7 @@ async function createProgramme() {
     })
     var data = await res.json()
     if (data.success && data.projet) {
-      msg.innerHTML = '<span style="color:var(--vert)">✅ Programme créé — code : <b>'+esc(data.projet.code_inscription)+'</b></span>'
+      msg.innerHTML = '<span style="color:var(--vert)">✅ Programme créé - code : <b>'+esc(data.projet.code_inscription)+'</b></span>'
       document.getElementById('progNom').value=''; document.getElementById('progBailleur').value=''; document.getElementById('progCode').value=''
       loadProgrammes()
     } else {
@@ -562,7 +562,7 @@ function updateScopeBadge() {
     el.style.borderColor = '#A5D6A7'
     el.style.color = 'var(--vert)'
   } else {
-    el.innerHTML = 'Vue globale — d\xe9monstration'
+    el.innerHTML = 'Vue globale - d\xe9monstration'
     el.style.background = '#FFF8E1'
     el.style.borderColor = '#FFE082'
     el.style.color = '#7D6608'
@@ -576,7 +576,7 @@ function scopeBanner() {
       DATA.beneficiaires_rattaches + '&nbsp;</strong> b\xe9n\xe9ficiaires rattach\xe9s et consentants. ' +
       'Les autres utilisateurs CultivaTech ne sont pas inclus.</div>'
   }
-  return '<div class="warn-banner">&#9888;&#65039; Mode d\xe9monstration — aucun b\xe9n\xe9ficiaire ' +
+  return '<div class="warn-banner">&#9888;&#65039; Mode d\xe9monstration - aucun b\xe9n\xe9ficiaire ' +
     'rattach\xe9 pour le moment. Les chiffres couvrent l\'ensemble de la base CultivaTech. ' +
     'Communiquez votre <strong>&nbsp;code programme&nbsp;</strong> \xe0 vos b\xe9n\xe9ficiaires : ' +
     'd\xe8s leur inscription, ce tableau de bord n\'affichera plus que leurs donn\xe9es.</div>'
@@ -652,7 +652,7 @@ function renderCarte() {
   setMain(html)
 
   setTimeout(function() {
-    if (typeof L === 'undefined') return
+    if (typeof L === 'undefined' || !document.getElementById('leafletMap')) return
     var map = L.map('leafletMap').setView([12.3,-1.6], 7)
     window.MAP = map
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -670,7 +670,7 @@ function renderCarte() {
         fillColor: ZONE_COLORS[z.level] || '#aaa',
         fillOpacity: 0.13
       }).addTo(map).bindPopup(
-        '<b>' + esc(reg) + ' — ' + esc(z.label) + '</b><br>' +
+        '<b>' + esc(reg) + ' - ' + esc(z.label) + '</b><br>' +
         '<small>Provinces : ' + esc(z.provinces) + '</small><br>' +
         '<small style="color:#666">' + esc(z.source) + '</small>'
       )
@@ -684,7 +684,7 @@ function renderCarte() {
         radius: 7, color: '#fff', weight: 2, fillColor: col, fillOpacity: 0.95
       }).addTo(map).bindPopup(
         '<b>' + esc(p.nom) + '</b><br>' +
-        (p.region ? '<small>' + esc(p.region) + (p.province ? ' — ' + esc(p.province) : '') + '</small><br>' : '') +
+        (p.region ? '<small>' + esc(p.region) + (p.province ? ' - ' + esc(p.province) : '') + '</small><br>' : '') +
         (p.score !== null ? '<small>Score agricole : <b>' + p.score + '</b></small><br>' : '') +
         (p.statut ? '<small>' + esc(p.statut) + '</small>' : '')
       )
@@ -744,9 +744,9 @@ function generateReport() {
 
   var benefLabel = isOrgScope()
     ? DATA.beneficiaires_rattaches + ' b\xe9n\xe9ficiaires rattach\xe9s (donn\xe9es filtr\xe9es, consentement v\xe9rifi\xe9)'
-    : k.users + ' utilisateurs (vue globale — mode d\xe9monstration)'
+    : k.users + ' utilisateurs (vue globale - mode d\xe9monstration)'
 
-  var h = '<h1>&#127807; CultivaTech — Rapport de suivi</h1>'
+  var h = '<h1>&#127807; CultivaTech - Rapport de suivi</h1>'
   h += '<div class="r-sub">' + esc(USER.organization || USER.name || 'Organisation partenaire') + '</div>'
   h += '<div class="r-sub">G\xe9n\xe9r\xe9 le ' + now.toLocaleDateString('fr-FR', {dateStyle:'long'}) + ' \xe0 ' + now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '</div>'
   h += '<div class="r-scope">&#128101; ' + benefLabel + '</div>'
@@ -755,7 +755,7 @@ function generateReport() {
   h += '<div class="r-kpi"><b>' + (isOrgScope() ? DATA.beneficiaires_rattaches : (k.users||0)) + '</b><span>B\xe9n\xe9ficiaires</span></div>'
   h += '<div class="r-kpi"><b>' + (k.productions||0) + '</b><span>Productions</span></div>'
   h += '<div class="r-kpi"><b>' + (k.diagnostics||0) + '</b><span>Diagnostics</span></div>'
-  h += '<div class="r-kpi"><b>' + (g.moyenne||'—') + '</b><span>Score moyen</span></div>'
+  h += '<div class="r-kpi"><b>' + (g.moyenne||'-') + '</b><span>Score moyen</span></div>'
   h += '<div class="r-kpi"><b>' + (g.eligible||0) + '</b><span>\xc9ligibles cr\xe9dit</span></div>'
   h += '<div class="r-kpi"><b>' + (tr.total||0) + '</b><span>Formations</span></div>'
   h += '</div>'
@@ -783,7 +783,7 @@ function generateReport() {
     h += '</table>'
   }
 
-  h += '<div class="r-footer">Rapport g\xe9n\xe9r\xe9 par CultivaTech — plateforme d\'agriculture intelligente au Burkina Faso<br>'
+  h += '<div class="r-footer">Rapport g\xe9n\xe9r\xe9 par CultivaTech - plateforme d\'agriculture intelligente au Burkina Faso<br>'
   h += 'Donn\xe9es collect\xe9es via l\'application mobile CultivaTech &middot; SAW-SARL &middot; contact : +226 71 91 17 44</div>'
 
   document.getElementById('reportView').innerHTML = h
@@ -797,7 +797,7 @@ var BFA_CALENDAR = [
   {mois:'Mars',    icon:'&#127780;&#65039;',saison:'Saison s\xe8che chaude',   soudure:false, activites:[{culture:'Pr\xe9paration',op:'Achat semences et intrants',type:'prep'},{culture:'Mara\xeechage',op:'Fin saison s\xe8che',type:'harvest'}]},
   {mois:'Avril',   icon:'&#127780;&#65039;',saison:'D\xe9but chaleurs',        soudure:false, activites:[{culture:'Ma\xefs',op:'Semis (zones sud)',type:'sow'},{culture:'Pr\xe9paration',op:'Labour, compostage',type:'prep'}]},
   {mois:'Mai',     icon:'&#127782;&#65039;',saison:'D\xe9but hivernage',       soudure:true,  activites:[{culture:'Mil/Sorgho',op:'Semis d\xe8s premi\xe8res pluies',type:'sow'},{culture:'Ma\xefs',op:'Semis',type:'sow'},{culture:'Coton',op:'Semis',type:'sow'}]},
-  {mois:'Juin',    icon:'&#127783;&#65039;',saison:'Hivernage — Soudure critique',soudure:true, activites:[{culture:'Mil/Sorgho',op:'Sarclage 1er passage',type:'work'},{culture:'Ma\xefs',op:'Sarclage',type:'work'},{culture:'Arachide',op:'Semis',type:'sow'},{culture:'Coton',op:'D\xe9mariage',type:'work'}]},
+  {mois:'Juin',    icon:'&#127783;&#65039;',saison:'Hivernage - Soudure critique',soudure:true, activites:[{culture:'Mil/Sorgho',op:'Sarclage 1er passage',type:'work'},{culture:'Ma\xefs',op:'Sarclage',type:'work'},{culture:'Arachide',op:'Semis',type:'sow'},{culture:'Coton',op:'D\xe9mariage',type:'work'}]},
   {mois:'Juillet', icon:'&#127783;&#65039;',saison:'Pleine saison des pluies', soudure:true,  activites:[{culture:'Mil/Sorgho',op:'Sarclage 2e passage',type:'work'},{culture:'Haricot',op:'Semis',type:'sow'},{culture:'S\xe9same',op:'Semis',type:'sow'},{culture:'Coton',op:'Traitements phytosanitaires',type:'treat'}]},
   {mois:'Ao\xfbt', icon:'&#127783;&#65039;',saison:'Fin hivernage',            soudure:false, activites:[{culture:'Ma\xefs',op:'R\xe9colte (pr\xe9coce)',type:'harvest'},{culture:'Coton',op:'Traitements phyto',type:'treat'},{culture:'Mil/Sorgho',op:'\xc9piaison',type:'grow'}]},
   {mois:'Septembre',icon:'&#127782;&#65039;',saison:'Post-hivernage',          soudure:false, activites:[{culture:'Haricot',op:'R\xe9colte',type:'harvest'},{culture:'Arachide',op:'R\xe9colte',type:'harvest'},{culture:'S\xe9same',op:'R\xe9colte',type:'harvest'},{culture:'Ma\xefs',op:'R\xe9colte',type:'harvest'}]},
@@ -807,13 +807,13 @@ var BFA_CALENDAR = [
 ]
 
 var SECURITY_ZONES = {
-  'Sahel':{level:'critique',label:'\xc9tat d\'urgence',provinces:'Soum, Oudalan, S\xe9no, Yagha',desc:'4 provinces sous \xe9tat d\'urgence (D\xe9cret MPSR II). Acc\xe8s humanitaire soumis \xe0 autorisation des autorit\xe9s de transition.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — Journal Officiel du Faso'},
-  'Est':{level:'critique',label:'\xc9tat d\'urgence',provinces:'Gnagna, Komondjari, Gourma, Tapoa',desc:'4 provinces sous \xe9tat d\'urgence. Pr\xe9sence de GANE signal\xe9e par l\'EIGS et le JNIM.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — Journal Officiel du Faso'},
-  'Nord':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Louroum',desc:'Province de Louroum sous \xe9tat d\'urgence. Axe Ouahigouya–Titao–Djibo fr\xe9quemment affect\xe9.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — SP/CONASUR Rapport PDI D\xe9c. 2023'},
-  'Boucle du Mouhoun':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Kossi, Sourou',desc:'Provinces de Kossi et Sourou sous \xe9tat d\'urgence. Infiltrations signal\xe9es par SP/CONASUR.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — SP/CONASUR Rapport PDI D\xe9c. 2023'},
-  'Centre-Nord':{level:'modere',label:'Surveillance renforc\xe9e',provinces:'Sanmatenga, Bam, Namentenga',desc:'Aucune province sous \xe9tat d\'urgence officiel. Pr\xe9sence de PDI importants en provenance du Sahel et du Nord.',source:'SP/CONASUR Rapport de Situation PDI — D\xe9cembre 2023'},
-  'Centre-Est':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Koulp\xe9logo, Kompienga',desc:'2 provinces fronti\xe8res sous \xe9tat d\'urgence. Zone d\'infiltration depuis le Togo et le B\xe9nin.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — SP/CONASUR Rapport PDI D\xe9c. 2023'},
-  'Sud-Ouest':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Noumbiel',desc:'Province de Noumbiel sous \xe9tat d\'urgence (fronti\xe8re Ghana). Mouvements de population signal\xe9s.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB — SP/CONASUR Rapport PDI D\xe9c. 2023'}
+  'Sahel':{level:'critique',label:'\xc9tat d\'urgence',provinces:'Soum, Oudalan, S\xe9no, Yagha',desc:'4 provinces sous \xe9tat d\'urgence (D\xe9cret MPSR II). Acc\xe8s humanitaire soumis \xe0 autorisation des autorit\xe9s de transition.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - Journal Officiel du Faso'},
+  'Est':{level:'critique',label:'\xc9tat d\'urgence',provinces:'Gnagna, Komondjari, Gourma, Tapoa',desc:'4 provinces sous \xe9tat d\'urgence. Pr\xe9sence de GANE signal\xe9e par l\'EIGS et le JNIM.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - Journal Officiel du Faso'},
+  'Nord':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Louroum',desc:'Province de Louroum sous \xe9tat d\'urgence. Axe Ouahigouya-Titao-Djibo fr\xe9quemment affect\xe9.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - SP/CONASUR Rapport PDI D\xe9c. 2023'},
+  'Boucle du Mouhoun':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Kossi, Sourou',desc:'Provinces de Kossi et Sourou sous \xe9tat d\'urgence. Infiltrations signal\xe9es par SP/CONASUR.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - SP/CONASUR Rapport PDI D\xe9c. 2023'},
+  'Centre-Nord':{level:'modere',label:'Surveillance renforc\xe9e',provinces:'Sanmatenga, Bam, Namentenga',desc:'Aucune province sous \xe9tat d\'urgence officiel. Pr\xe9sence de PDI importants en provenance du Sahel et du Nord.',source:'SP/CONASUR Rapport de Situation PDI - D\xe9cembre 2023'},
+  'Centre-Est':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Koulp\xe9logo, Kompienga',desc:'2 provinces fronti\xe8res sous \xe9tat d\'urgence. Zone d\'infiltration depuis le Togo et le B\xe9nin.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - SP/CONASUR Rapport PDI D\xe9c. 2023'},
+  'Sud-Ouest':{level:'eleve',label:'\xc9tat d\'urgence partiel',provinces:'Noumbiel',desc:'Province de Noumbiel sous \xe9tat d\'urgence (fronti\xe8re Ghana). Mouvements de population signal\xe9s.',source:'D\xe9cret n\xb02023-1027/TPMA/CAB - SP/CONASUR Rapport PDI D\xe9c. 2023'}
 }
 
 var IDP_DATA = {
@@ -833,11 +833,11 @@ function renderOverview() {
   var regs = (ong.scores && ong.scores.by_region) || []
   var urgent = vuln.filter(function(v){ return v.urgency==='\xc9lev\xe9e' })
 
-  var html = '<div class="page-header"><h2 class="section-title">Vue d\'ensemble</h2><p class="section-sub">Indicateurs cl\xe9s — mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
+  var html = '<div class="page-header"><h2 class="section-title">Vue d\'ensemble</h2><p class="section-sub">Indicateurs cl\xe9s - mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
   html += scopeBanner()
   var P = DATA.periode
   if (P) {
-    html += '<div class="subsection-label">Activit\xe9 — ' + periodLabel() + ' (vs p\xe9riode pr\xe9c\xe9dente)</div>'
+    html += '<div class="subsection-label">Activit\xe9 - ' + periodLabel() + ' (vs p\xe9riode pr\xe9c\xe9dente)</div>'
     html += '<div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">'
     html += periodKpi('Diagnostics r\xe9alis\xe9s', P.courant.diagnostics, P.delta.diagnostics, 'flask')
     html += periodKpi('Nouvelles productions', P.courant.productions, P.delta.productions, 'sprout')
@@ -846,7 +846,7 @@ function renderOverview() {
     html += '<div class="subsection-label">Vue globale (cumul)</div>'
   }
   if (urgent.length > 0) {
-    html += '<div class="alerte-strip"><div class="alerte-icon">&#128680;</div><div><div class="alerte-title">Alerte phytosanitaire — '+urgent.length+' menace'+(urgent.length>1?'s':'')+' \xe0 urgence \xe9lev\xe9e</div><div class="alerte-desc">'+urgent.slice(0,3).map(function(v){return v.name+' ('+v.count+' cas)'}).join(' • ')+'</div></div></div>'
+    html += '<div class="alerte-strip"><div class="alerte-icon">&#128680;</div><div><div class="alerte-title">Alerte phytosanitaire - '+urgent.length+' menace'+(urgent.length>1?'s':'')+' \xe0 urgence \xe9lev\xe9e</div><div class="alerte-desc">'+urgent.slice(0,3).map(function(v){return v.name+' ('+v.count+' cas)'}).join(' • ')+'</div></div></div>'
   }
   html += '<div class="kpi-grid">'
   html += kpiCard('','&#128106;',
@@ -924,7 +924,7 @@ function renderTerrain() {
   } else {
     var totalP=topC.reduce(function(s,c){return s+c.total},0)||1
     html+='<div class="charts-grid" style="margin-bottom:16px"><div class="chart-card"><div class="chart-title">Volumes par culture</div><div class="chart-wrap"><canvas id="cCultsOng"></canvas></div></div><div class="chart-card"><div class="chart-title">Part relative (top 6)</div><div class="chart-wrap"><canvas id="cCultDonut"></canvas></div></div></div>'
-    html+='<div class="table-card" style="margin-bottom:28px"><div class="table-head"><span class="table-title">D\xe9tail — '+topC.length+' cultures</span></div><table><thead><tr><th>#</th><th>Culture</th><th>Productions</th><th>Part</th></tr></thead><tbody>'
+    html+='<div class="table-card" style="margin-bottom:28px"><div class="table-head"><span class="table-title">D\xe9tail - '+topC.length+' cultures</span></div><table><thead><tr><th>#</th><th>Culture</th><th>Productions</th><th>Part</th></tr></thead><tbody>'
     topC.forEach(function(c,i){var pct=Math.round(c.total/totalP*100);html+='<tr><td style="color:var(--muted);font-size:12px">'+(i+1)+'</td><td><strong>'+esc(c.name)+'</strong></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+c.total+'</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+pct+'%;background:var(--vert2)"></div></div><span class="score-num">'+pct+'%</span></div></td></tr>'})
     html+='</tbody></table></div>'
   }
@@ -933,10 +933,10 @@ function renderTerrain() {
   else if (vuln.length===0) { html+='<div class="info-banner">&#9989; Aucune maladie identifi\xe9e dans les '+diagTotal+' diagnostics.</div>' }
   else {
     var urgHigh=vuln.filter(function(v){return v.urgency==='\xc9lev\xe9e'})
-    if (urgHigh.length>0) html+='<div class="alerte-strip"><div class="alerte-icon">&#128680;</div><div><div class="alerte-title">'+urgHigh.length+' maladie'+(urgHigh.length>1?'s':'')+' \xe0 urgence \xe9lev\xe9e — intervention recommand\xe9e</div><div class="alerte-desc">'+urgHigh.slice(0,3).map(function(v){return v.name}).join(', ')+'</div></div></div>'
+    if (urgHigh.length>0) html+='<div class="alerte-strip"><div class="alerte-icon">&#128680;</div><div><div class="alerte-title">'+urgHigh.length+' maladie'+(urgHigh.length>1?'s':'')+' \xe0 urgence \xe9lev\xe9e - intervention recommand\xe9e</div><div class="alerte-desc">'+urgHigh.slice(0,3).map(function(v){return v.name}).join(', ')+'</div></div></div>'
     html+='<div class="charts-grid" style="margin-bottom:16px"><div class="chart-card"><div class="chart-title">Top maladies / ravageurs</div><div class="chart-wrap"><canvas id="cVulnBar"></canvas></div></div><div class="chart-card"><div class="chart-title">R\xe9partition par niveau d\'urgence</div><div class="chart-wrap"><canvas id="cVulnUrg"></canvas></div></div></div>'
     html+='<div class="table-card"><div class="table-head"><span class="table-title">D\xe9tail des menaces ('+vuln.length+')</span></div><table><thead><tr><th>#</th><th>Maladie / Ravageur</th><th>Cas</th><th>Urgence</th><th>Cultures touch\xe9es</th></tr></thead><tbody>'
-    vuln.forEach(function(m,i){html+='<tr><td style="color:var(--muted);font-size:12px">'+(i+1)+'</td><td><strong>'+esc(m.name)+'</strong></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+m.count+'</td><td>'+urgBadge(m.urgency)+'</td><td style="font-size:12px;color:var(--muted)">'+((m.cultures||[]).join(', ')||'—')+'</td></tr>'})
+    vuln.forEach(function(m,i){html+='<tr><td style="color:var(--muted);font-size:12px">'+(i+1)+'</td><td><strong>'+esc(m.name)+'</strong></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+m.count+'</td><td>'+urgBadge(m.urgency)+'</td><td style="font-size:12px;color:var(--muted)">'+((m.cultures||[]).join(', ')||'-')+'</td></tr>'})
     html+='</tbody></table></div>'
   }
   setMain(html)
@@ -993,8 +993,8 @@ function renderFormationsTable() {
   currentPage=Math.min(currentPage,pages)
   var slice=filteredRows.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE)
   var body=document.getElementById('formationsBody');if(!body)return
-  body.innerHTML=slice.length===0?'<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted)">Aucun r\xe9sultat</td></tr>':slice.map(function(t,i){var idx=(currentPage-1)*PAGE_SIZE+i+1;var prix=t.is_free?'<span class="badge b-green">Gratuite</span>':(t.prix?'<span class="formation-prix">'+fmtN(t.prix)+' FCFA</span>':'<span style="color:var(--muted)">N/A</span>');var cert=t.is_certifiante?'<span class="badge b-purple">&#127941; Oui</span>':'<span style="color:var(--muted);font-size:12px">—</span>';var debut=t.date_debut?new Date(t.date_debut).toLocaleDateString('fr-FR'):'—';return'<tr><td style="color:var(--muted);font-size:12px">'+idx+'</td><td><strong>'+esc(t.title||'')+'</strong></td><td style="font-size:12px;color:var(--muted)">'+esc(t.organisme||'—')+'</td><td><span class="badge b-blue">'+esc(t.ville||'—')+'</span></td><td style="font-size:12px">'+esc(t.categorie||'—')+'</td><td>'+prix+'</td><td>'+cert+'</td><td style="font-family:\'DM Mono\',monospace;font-size:12px">'+debut+'</td></tr>'}).join('')
-  document.getElementById('fInfo').textContent=total+' formation'+(total>1?'s':'')+' — page '+currentPage+'/'+pages
+  body.innerHTML=slice.length===0?'<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted)">Aucun r\xe9sultat</td></tr>':slice.map(function(t,i){var idx=(currentPage-1)*PAGE_SIZE+i+1;var prix=t.is_free?'<span class="badge b-green">Gratuite</span>':(t.prix?'<span class="formation-prix">'+fmtN(t.prix)+' FCFA</span>':'<span style="color:var(--muted)">N/A</span>');var cert=t.is_certifiante?'<span class="badge b-purple">&#127941; Oui</span>':'<span style="color:var(--muted);font-size:12px">-</span>';var debut=t.date_debut?new Date(t.date_debut).toLocaleDateString('fr-FR'):'-';return'<tr><td style="color:var(--muted);font-size:12px">'+idx+'</td><td><strong>'+esc(t.title||'')+'</strong></td><td style="font-size:12px;color:var(--muted)">'+esc(t.organisme||'-')+'</td><td><span class="badge b-blue">'+esc(t.ville||'-')+'</span></td><td style="font-size:12px">'+esc(t.categorie||'-')+'</td><td>'+prix+'</td><td>'+cert+'</td><td style="font-family:\'DM Mono\',monospace;font-size:12px">'+debut+'</td></tr>'}).join('')
+  document.getElementById('fInfo').textContent=total+' formation'+(total>1?'s':'')+' - page '+currentPage+'/'+pages
   buildPagination('fPag',pages,'formations')
 }
 
@@ -1003,31 +1003,31 @@ function renderAlertes() {
   var ong=DATA.ong||{},vuln=(ong.diagnostics&&ong.diagnostics.vulnerabilite)||[]
   var mi=new Date().getMonth(),mc=BFA_CALENDAR[mi],mn=BFA_CALENDAR[(mi+1)%12]
   var urgHigh=vuln.filter(function(v){return v.urgency==='\xc9lev\xe9e'})
-  var html='<div class="page-header"><h2 class="section-title">&#128680; Alertes &amp; Risques</h2><p class="section-sub">Situation terrain consolid\xe9e — Burkina Faso · Mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
+  var html='<div class="page-header"><h2 class="section-title">&#128680; Alertes &amp; Risques</h2><p class="section-sub">Situation terrain consolid\xe9e - Burkina Faso · Mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
   html+='<div class="subsection-label">Phase saisonni\xe8re actuelle</div>'
   html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px">'
-  html+='<div class="chart-card" style="border-left:4px solid var(--vert2)"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Ce mois — '+esc(mc.mois)+'</div><div style="font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px">'+mc.icon+' '+esc(mc.saison)+'</div>'
-  if(mc.soudure)html+='<div style="background:#FFF8E1;border:1px solid #FFE082;border-radius:8px;padding:8px 12px;font-size:12px;color:#7D6608;margin-bottom:10px">&#9888; <strong>P\xe9riode de soudure</strong> — vuln\xe9rabilit\xe9 alimentaire accrue</div>'
-  mc.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #f0f4f0;display:flex;gap:6px"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> — '+esc(a.op)+'</span></div>'})
+  html+='<div class="chart-card" style="border-left:4px solid var(--vert2)"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Ce mois - '+esc(mc.mois)+'</div><div style="font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px">'+mc.icon+' '+esc(mc.saison)+'</div>'
+  if(mc.soudure)html+='<div style="background:#FFF8E1;border:1px solid #FFE082;border-radius:8px;padding:8px 12px;font-size:12px;color:#7D6608;margin-bottom:10px">&#9888; <strong>P\xe9riode de soudure</strong> - vuln\xe9rabilit\xe9 alimentaire accrue</div>'
+  mc.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #f0f4f0;display:flex;gap:6px"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> - '+esc(a.op)+'</span></div>'})
   html+='</div>'
-  html+='<div class="chart-card"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">\xc0 venir — '+esc(mn.mois)+'</div><div style="font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px">'+mn.icon+' '+esc(mn.saison)+'</div>'
-  mn.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #f0f4f0;display:flex;gap:6px"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> — '+esc(a.op)+'</span></div>'})
+  html+='<div class="chart-card"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">\xc0 venir - '+esc(mn.mois)+'</div><div style="font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px">'+mn.icon+' '+esc(mn.saison)+'</div>'
+  mn.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #f0f4f0;display:flex;gap:6px"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> - '+esc(a.op)+'</span></div>'})
   html+='</div>'
   html+='<div class="chart-card" style="background:linear-gradient(135deg,#F4FAF4,#EAF5EA)"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Actions prioritaires ONG</div>'
   var recs=mc.soudure?['\u{1F198} Activer l\'aide alimentaire d\'urgence','\u{1F331} Distribuer semences certifi\xe9es et intrants','\u{1F4CB} Mettre \xe0 jour la liste des m\xe9nages vuln\xe9rables','\u{1F48A} Intensifier la surveillance phytosanitaire']:['\u{1F4CA} Bilan de campagne et pertes post-r\xe9colte','\u{1F3EA} Faciliter l\'acc\xe8s aux march\xe9s pour les producteurs','\u{1F4DA} Lancer les formations agricoles hors-saison','\u{1F3E6} Pr\xe9-qualifier les agriculteurs pour le cr\xe9dit']
   if(urgHigh.length)recs.push('\u{1F52C} Traitement urgent : '+urgHigh.slice(0,2).map(function(v){return v.name}).join(', '))
   recs.forEach(function(r){html+='<div style="font-size:12px;padding:5px 0;border-bottom:1px solid rgba(26,83,25,.08)">'+r+'</div>'})
   html+='</div></div>'
-  html+='<div class="subsection-label">Zones sous \xe9tat d\'urgence — Sources : D\xe9crets officiels du Gouvernement de Transition (TPMA) &amp; SP/CONASUR</div>'
-  html+='<div class="warn-banner" style="margin-bottom:16px">&#9878;&#65039; <strong>Base l\xe9gale</strong> — Les classifications s\xe9curitaires sont issues exclusivement de d\xe9crets officiels publi\xe9s au Journal Officiel du Faso et des rapports SP/CONASUR. V\xe9rifier la validit\xe9 avant toute op\xe9ration terrain.</div>'
+  html+='<div class="subsection-label">Zones sous \xe9tat d\'urgence - Sources : D\xe9crets officiels du Gouvernement de Transition (TPMA) &amp; SP/CONASUR</div>'
+  html+='<div class="warn-banner" style="margin-bottom:16px">&#9878;&#65039; <strong>Base l\xe9gale</strong> - Les classifications s\xe9curitaires sont issues exclusivement de d\xe9crets officiels publi\xe9s au Journal Officiel du Faso et des rapports SP/CONASUR. V\xe9rifier la validit\xe9 avant toute op\xe9ration terrain.</div>'
   html+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:16px">'
   var secu_colors={critique:{bg:'#FDECEA',bdr:'#FADBD8',txt:'#922B21',badge:'b-red'},eleve:{bg:'#FFF8E1',bdr:'#FFE082',txt:'#7D6608',badge:'b-amber'},modere:{bg:'#FFF3E0',bdr:'#FFE0B2',txt:'#6D4C00',badge:'b-gray'}}
   Object.entries(SECURITY_ZONES).forEach(function(e){var reg=e[0],z=e[1],c=secu_colors[z.level]||secu_colors.modere,idps=IDP_DATA[reg];html+='<div style="background:'+c.bg+';border:1px solid '+c.bdr+';border-radius:12px;padding:14px 16px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><strong style="color:'+c.txt+'">'+esc(reg)+'</strong><span class="badge '+c.badge+'">'+esc(z.label)+'</span></div>';if(z.provinces)html+='<div style="font-size:11px;font-weight:600;color:'+c.txt+';margin-bottom:6px;opacity:.8">Provinces : '+esc(z.provinces)+'</div>';html+='<div style="font-size:12px;color:'+c.txt+';margin-bottom:8px;line-height:1.5">'+esc(z.desc)+'</div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid '+c.bdr+'">';if(idps)html+='<div style="font-size:11px;color:'+c.txt+';opacity:.8">&#128101; '+Number(idps).toLocaleString('fr-FR')+' PDI <span style="opacity:.7">(SP/CONASUR D\xe9c.2023)</span></div>';else html+='<div></div>';html+='<div style="font-size:9px;color:'+c.txt+';opacity:.65;text-align:right;max-width:180px;line-height:1.4">&#128203; '+esc(z.source)+'</div></div></div>'})
   html+='</div>'
-  html+='<div class="info-banner">&#128101; <strong>2 062 534 PDI officiellement recens\xe9s</strong> au Burkina Faso au 31 d\xe9cembre 2023 — SP/CONASUR, Rapport de Situation PDI.</div>'
-  html+='<div class="subsection-label">Recommandations d\'intervention — '+esc(mc.mois)+'</div>'
+  html+='<div class="info-banner">&#128101; <strong>2 062 534 PDI officiellement recens\xe9s</strong> au Burkina Faso au 31 d\xe9cembre 2023 - SP/CONASUR, Rapport de Situation PDI.</div>'
+  html+='<div class="subsection-label">Recommandations d\'intervention - '+esc(mc.mois)+'</div>'
   html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">'
-  var allRecs=mc.soudure?[{icon:'\u{1F198}',title:'Aide alimentaire d\'urgence',desc:'La soudure (mai–sept) est le pic de vuln\xe9rabilit\xe9. Prioriser les m\xe9nages avec enfants &lt;5 ans, femmes allaitantes, et nouveaux d\xe9plac\xe9s.',prio:'critique'},{icon:'\u{1F331}',title:'Distribution d\'intrants',desc:'Semences certifi\xe9es de mil/sorgho, engrais de fond (DAP). Timing critique : les semis doivent se faire d\xe8s les premi\xe8res pluies significatives.',prio:'eleve'},{icon:'\u{1F4A7}',title:'Am\xe9nagement bas-fonds',desc:'Petite irrigation de compl\xe9ment pour s\xe9curiser les r\xe9coltes dans les zones \xe0 pluviom\xe9trie irr\xe9guli\xe8re (Sahel, Nord).',prio:'eleve'},{icon:'\u{1F4CB}',title:'Ciblage social actualis\xe9',desc:'Actualiser les listes de b\xe9n\xe9ficiaires avant le pic de soudure. Int\xe9grer les nouveaux d\xe9plac\xe9s non encore enregistr\xe9s.',prio:'modere'}]:[{icon:'\u{1F4CA}',title:'Bilan de campagne',desc:'\xc9valuer rendements et pertes post-r\xe9colte m\xe9nage par m\xe9nage. Ces donn\xe9es alimentent la planification de la prochaine saison.',prio:'eleve'},{icon:'\u{1F3EA}',title:'Acc\xe8s aux march\xe9s',desc:'Accompagner les producteurs pour \xe9viter la vente forc\xe9e post-r\xe9colte \xe0 bas prix. Organiser des groupements de commercialisation.',prio:'eleve'},{icon:'\u{1F4DA}',title:'Formations hors-saison',desc:'P\xe9riode id\xe9ale : techniques post-r\xe9colte, mara\xeechage de saison s\xe8che, gestion des greniers communautaires.',prio:'modere'},{icon:'\u{1F3E6}',title:'Cr\xe9dit de campagne',desc:'Identifier et pr\xe9-qualifier les agriculteurs pour les cr\xe9dits de la prochaine campagne. Score CultivaTech comme crit\xe8re d\'\xe9ligibilit\xe9.',prio:'faible'}]
+  var allRecs=mc.soudure?[{icon:'\u{1F198}',title:'Aide alimentaire d\'urgence',desc:'La soudure (mai-sept) est le pic de vuln\xe9rabilit\xe9. Prioriser les m\xe9nages avec enfants &lt;5 ans, femmes allaitantes, et nouveaux d\xe9plac\xe9s.',prio:'critique'},{icon:'\u{1F331}',title:'Distribution d\'intrants',desc:'Semences certifi\xe9es de mil/sorgho, engrais de fond (DAP). Timing critique : les semis doivent se faire d\xe8s les premi\xe8res pluies significatives.',prio:'eleve'},{icon:'\u{1F4A7}',title:'Am\xe9nagement bas-fonds',desc:'Petite irrigation de compl\xe9ment pour s\xe9curiser les r\xe9coltes dans les zones \xe0 pluviom\xe9trie irr\xe9guli\xe8re (Sahel, Nord).',prio:'eleve'},{icon:'\u{1F4CB}',title:'Ciblage social actualis\xe9',desc:'Actualiser les listes de b\xe9n\xe9ficiaires avant le pic de soudure. Int\xe9grer les nouveaux d\xe9plac\xe9s non encore enregistr\xe9s.',prio:'modere'}]:[{icon:'\u{1F4CA}',title:'Bilan de campagne',desc:'\xc9valuer rendements et pertes post-r\xe9colte m\xe9nage par m\xe9nage. Ces donn\xe9es alimentent la planification de la prochaine saison.',prio:'eleve'},{icon:'\u{1F3EA}',title:'Acc\xe8s aux march\xe9s',desc:'Accompagner les producteurs pour \xe9viter la vente forc\xe9e post-r\xe9colte \xe0 bas prix. Organiser des groupements de commercialisation.',prio:'eleve'},{icon:'\u{1F4DA}',title:'Formations hors-saison',desc:'P\xe9riode id\xe9ale : techniques post-r\xe9colte, mara\xeechage de saison s\xe8che, gestion des greniers communautaires.',prio:'modere'},{icon:'\u{1F3E6}',title:'Cr\xe9dit de campagne',desc:'Identifier et pr\xe9-qualifier les agriculteurs pour les cr\xe9dits de la prochaine campagne. Score CultivaTech comme crit\xe8re d\'\xe9ligibilit\xe9.',prio:'faible'}]
   var pcolors={critique:'b-red',eleve:'b-amber',modere:'b-green',faible:'b-gray'}
   allRecs.forEach(function(r){html+='<div class="chart-card" style="display:flex;gap:14px;align-items:flex-start"><div style="font-size:26px;flex-shrink:0">'+r.icon+'</div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><strong style="font-size:13px">'+esc(r.title)+'</strong><span class="badge '+pcolors[r.prio]+'">'+esc(r.prio)+'</span></div><p style="font-size:12px;color:var(--muted);line-height:1.6">'+r.desc+'</p></div></div>'})
   html+='</div>'
@@ -1037,8 +1037,8 @@ function renderAlertes() {
 // ════ CALENDRIER ══════════════════════════════════════════════════════════════
 function renderCalendrier() {
   var mi=new Date().getMonth()
-  var html='<div class="page-header"><h2 class="section-title">&#128197; Calendrier cultural</h2><p class="section-sub">Burkina Faso — planification agricole et des interventions ONG</p></div>'
-  html+='<div class="table-card" style="margin-bottom:24px"><div class="table-head"><span class="table-title">Vue annuelle — fili\xe8res principales</span></div>'
+  var html='<div class="page-header"><h2 class="section-title">&#128197; Calendrier cultural</h2><p class="section-sub">Burkina Faso - planification agricole et des interventions ONG</p></div>'
+  html+='<div class="table-card" style="margin-bottom:24px"><div class="table-head"><span class="table-title">Vue annuelle - fili\xe8res principales</span></div>'
   html+='<div style="overflow-x:auto;padding:16px 22px"><table style="min-width:860px;border-collapse:collapse"><thead><tr><th style="width:110px;text-align:left;background:none">Culture</th>'
   BFA_CALENDAR.forEach(function(m,i){html+='<th style="text-align:center;font-size:10px;padding:5px 2px;background:'+(i===mi?'rgba(54,175,59,.12)':'')+'">'+m.mois.slice(0,3)+(i===mi?'<br><span style="color:var(--vert2)">▲</span>':'')+'</th>'})
   html+='</tr></thead><tbody>'
@@ -1050,10 +1050,10 @@ function renderCalendrier() {
   var TL={sow:'Semis',work:'Sarclage/Entretien',treat:'Traitement phyto',harvest:'R\xe9colte',grow:'Culture active'}
   Object.entries(TC).forEach(function(e){html+='<div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:'+e[1]+'"></div><span style="font-size:11px;color:var(--muted)">'+TL[e[0]]+'</span></div>'})
   html+='</div></div></div>'
-  html+='<div class="alerte-strip" style="border-left-color:var(--amber);background:linear-gradient(135deg,#FFF8E1,#FFF3CD);margin-bottom:24px"><div class="alerte-icon">&#9888;&#65039;</div><div><div class="alerte-title" style="color:#7D6608">P\xe9riode de soudure — Mai \xe0 Septembre</div><div class="alerte-desc" style="color:#7D6608">Phase critique entre la fin des r\xe9serves et la nouvelle r\xe9colte. Intervention ONG prioritaire : aide alimentaire, semences, suivi nutritionnel, cash transfers.</div></div></div>'
+  html+='<div class="alerte-strip" style="border-left-color:var(--amber);background:linear-gradient(135deg,#FFF8E1,#FFF3CD);margin-bottom:24px"><div class="alerte-icon">&#9888;&#65039;</div><div><div class="alerte-title" style="color:#7D6608">P\xe9riode de soudure - Mai \xe0 Septembre</div><div class="alerte-desc" style="color:#7D6608">Phase critique entre la fin des r\xe9serves et la nouvelle r\xe9colte. Intervention ONG prioritaire : aide alimentaire, semences, suivi nutritionnel, cash transfers.</div></div></div>'
   html+='<div class="subsection-label">D\xe9tail mensuel</div>'
   html+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px">'
-  BFA_CALENDAR.forEach(function(m,i){var isCur=i===mi;html+='<div class="chart-card" style="'+(isCur?'border:2px solid var(--vert2);background:linear-gradient(135deg,#F4FAF4,#EAF5EA)':'')+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:13px;color:'+(isCur?'var(--vert)':'var(--text)')+'">'+m.icon+' '+esc(m.mois)+'</strong><div style="display:flex;gap:4px">'+(isCur?'<span class="badge b-green" style="font-size:9px">Actuel</span>':'')+(m.soudure?'<span class="badge b-amber" style="font-size:9px">Soudure</span>':'')+'</div></div><div style="font-size:10px;color:var(--muted);margin-bottom:8px">'+esc(m.saison)+'</div>';m.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:11px;padding:3px 0;display:flex;gap:4px;border-bottom:1px solid #f0f4f0"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> — '+esc(a.op)+'</span></div>'});html+='</div>'})
+  BFA_CALENDAR.forEach(function(m,i){var isCur=i===mi;html+='<div class="chart-card" style="'+(isCur?'border:2px solid var(--vert2);background:linear-gradient(135deg,#F4FAF4,#EAF5EA)':'')+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:13px;color:'+(isCur?'var(--vert)':'var(--text)')+'">'+m.icon+' '+esc(m.mois)+'</strong><div style="display:flex;gap:4px">'+(isCur?'<span class="badge b-green" style="font-size:9px">Actuel</span>':'')+(m.soudure?'<span class="badge b-amber" style="font-size:9px">Soudure</span>':'')+'</div></div><div style="font-size:10px;color:var(--muted);margin-bottom:8px">'+esc(m.saison)+'</div>';m.activites.forEach(function(a){var ic={sow:'&#127793;',work:'&#9874;&#65039;',harvest:'&#127806;',treat:'&#128138;',prep:'&#128203;',grow:'&#127807;'}[a.type]||'•';html+='<div style="font-size:11px;padding:3px 0;display:flex;gap:4px;border-bottom:1px solid #f0f4f0"><span>'+ic+'</span><span><strong>'+esc(a.culture)+'</strong> - '+esc(a.op)+'</span></div>'});html+='</div>'})
   html+='</div>'
   setMain(html)
 }
@@ -1083,15 +1083,15 @@ function logout() {
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────────────────
-function fmtN(n)      { return n!=null?Number(n).toLocaleString('fr-FR'):'—' }
-function fmtDate(iso) { return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—' }
+function fmtN(n)      { return n!=null?Number(n).toLocaleString('fr-FR'):'-' }
+function fmtDate(iso) { return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'-' }
 function esc(s)       { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
 function kpiCard(cls,icon,val,label,suffix) {
-  var display=(val===null||val===undefined||val===''||val===0&&label.includes('Score'))?'—':fmtN(val)+(suffix||'')
+  var display=(val===null||val===undefined||val===''||val===0&&label.includes('Score'))?'-':fmtN(val)+(suffix||'')
   if(val===0&&!label.includes('Score'))display='0'
   return '<div class="kpi-card '+(cls||'')+'"><div class="kpi-icon">'+icon+'</div><div class="kpi-value">'+display+'</div><div class="kpi-label">'+label+'</div></div>'
 }
-function urgBadge(u) { var m={'\xc9lev\xe9e':'b-red','Mod\xe9r\xe9e':'b-amber','Faible':'b-green'};return '<span class="badge '+(m[u]||'b-gray')+'">'+esc(u||'—')+'</span>' }
+function urgBadge(u) { var m={'\xc9lev\xe9e':'b-red','Mod\xe9r\xe9e':'b-amber','Faible':'b-green'};return '<span class="badge '+(m[u]||'b-gray')+'">'+esc(u||'-')+'</span>' }
 </script>
 </body>
 </html>
