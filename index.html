@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F2413">
+<link rel="apple-touch-icon" href="icone-192.png">
 <title>CultivaTech — Portail ONG</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
+  .licence-finie #periodSelect,.licence-finie #projetSelect{display:none!important}
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
   :root {
     --vert:#1A5319;--vert2:#2E9E45;--vert-pale:#DCEEDC;--vert-bg:#F1F6F1;
@@ -240,6 +244,7 @@
         <button class="refresh-btn" onclick="fetchAndRender()" title="Actualiser">&#8635;</button>
       </div>
     </header>
+    <div id="licenceBandeau" role="status" hidden></div>
     <main class="content" id="mainContent">
       <div class="loading"><div class="spinner"></div><div>Chargement&#8230;</div></div>
     </main>
@@ -249,6 +254,7 @@
 <!-- Vue imprimable du rapport (visible uniquement à l'impression) -->
 <div id="reportView"></div>
 
+<script src="cultivatech-app.js"></script>
 <script>
 var FUNCTIONS_URL = 'https://vyqhzagajlbosikzfnit.supabase.co/functions/v1'
 var TOKEN        = sessionStorage.getItem('ong_token')
@@ -405,13 +411,18 @@ async function fetchAndRender() {
     var qs = '?days=' + PERIOD_DAYS + (PROJET_ID > 0 ? '&projet_id=' + PROJET_ID : '')
     var res = await fetch(FUNCTIONS_URL + '/get-partner-stats' + qs, { headers:{'Authorization':'Bearer '+TOKEN} })
     if (res.status === 401) { logout(); return }
-    if (!res.ok) throw new Error('HTTP ' + res.status)
+    if (!res.ok) {
+      var err = await res.json().catch(function(){ return {} })
+      afficherLicence(err.licence)
+      throw new Error(err.error || 'HTTP ' + res.status)
+    }
     DATA = await res.json()
+    afficherLicence(DATA.licence)
     updateScopeBadge()
     populateProjets()
     killCharts(); renderCurrentTab()
   } catch (e) {
-    document.getElementById('mainContent').innerHTML = '<div class="empty-state"><div class="empty-icon">&#9888;&#65039;</div><div style="margin-bottom:14px">Impossible de charger les donn\xe9es.<br><small style="color:var(--muted)">'+e.message+'</small></div><button onclick="fetchAndRender()" class="btn-outline" style="margin:0 auto">&#8634; R\xe9essayer</button></div>'
+    document.getElementById('mainContent').innerHTML = '<div class="empty-state"><div class="empty-icon">&#9888;&#65039;</div><div style="margin-bottom:14px">Impossible de charger les donn\xe9es.<br><small style="color:var(--muted)">'+esc(e.message)+'</small></div><button onclick="fetchAndRender()" class="btn-outline" style="margin:0 auto">&#8634; R\xe9essayer</button></div>'
   }
 }
 
@@ -456,6 +467,7 @@ async function loadProgrammes() {
       body: JSON.stringify({action:'list'})
     })
     var data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status)
     PROJETS = data.projets || []
     renderProgList()
   } catch (e) {
@@ -517,10 +529,11 @@ async function createProgramme() {
 
 async function toggleProgramme(projetId, isActive) {
   try {
-    await fetch(FUNCTIONS_URL + '/ong-projects', {
+    var res = await fetch(FUNCTIONS_URL + '/ong-projects', {
       method:'POST', headers:{'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},
       body: JSON.stringify({action:'toggle', projet_id:projetId, is_active:isActive})
     })
+    if (!res.ok) { var err = await res.json().catch(function(){ return {} }); alert(err.error || 'Erreur ' + res.status) }
     loadProgrammes()
   } catch (e) { alert('Erreur : '+e.message) }
 }
@@ -1062,6 +1075,7 @@ function addPageBtn(container,label,page,active,ctx) {
 function logout() {
   sessionStorage.removeItem('ong_token');sessionStorage.removeItem('ong_user')
   TOKEN=null;USER=null;DATA=null;killCharts()
+  afficherLicence(null)
   document.getElementById('loginScreen').style.display='flex'
   document.getElementById('app').style.display='none'
   document.getElementById('username').value='';document.getElementById('password').value=''
